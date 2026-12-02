@@ -1,0 +1,13 @@
+# Fixture for cajeX's check templates (RFC 22). Runs only by hand, and never has.
+# The job that deploys names a GitHub environment, so a release reaches production only through it.
+# It deploys nothing.
+name: deploy
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "deploys nothing"
